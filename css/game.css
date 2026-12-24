@@ -1,0 +1,80 @@
+/* Everything that belongs to the wizard: pixel type, hard corners, violet ink. */
+
+#site { position: relative; z-index: 1; will-change: transform; }
+
+/* While the game runs, the page is a target, not a document. */
+.playing, .playing * {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' shape-rendering='crispEdges'%3E%3Cpath d='M12 2h8v2h-8zM12 28h8v2h-8zM2 12h2v8H2zM28 12h2v8h-2zM8 4h4v2H8zM20 4h4v2h-4zM8 26h4v2H8zM20 26h4v2h-4zM4 8h2v4H4zM4 20h2v4H4zM26 8h2v4h-2zM26 20h2v4h-2zM6 6h2v2H6zM24 6h2v2h-2zM6 24h2v2H6zM24 24h2v2h-2z' fill='%235a32c4'/%3E%3Cpath d='M14 14h4v4h-4z' fill='%23ff6a1a'/%3E%3C/svg%3E") 16 16, crosshair !important;
+}
+.playing #hud button, .playing #hud button * { cursor: pointer !important; }
+
+#void {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden;
+  background: #1b1430;
+}
+#void pre {
+  position: absolute; top: 0; left: 28px; right: 0;
+  font: 500 14px/22px ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  color: #6a56a6;
+  columns: 3 420px; column-gap: 40px; column-fill: auto;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+  will-change: transform;
+}
+#void i { display: inline; color: #a98cf5; }
+#void u { text-decoration: none; color: #4f7f95; }
+
+#stage { position: fixed; top: 0; left: 0; z-index: 5; pointer-events: none; display: block; }
+
+#hud, #pad { font-family: "Pixelify Sans", ui-monospace, monospace; font-size: 17px; line-height: 1; color: #f1ebff; }
+#hud[hidden], #pad[hidden] { display: none; }
+#hud {
+  position: fixed; z-index: 10; left: 0; right: 0; bottom: 18px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  pointer-events: none;
+}
+#hud > div {
+  display: flex; align-items: center; gap: 18px;
+  background: #1b1430; padding: 9px 14px;
+  /* notched pixel corners */
+  clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
+}
+#hud .keys { transition: opacity .5s, transform .5s; }
+#hud .keys.done { opacity: 0; transform: translateY(10px); }
+#hud .keys span { display: flex; align-items: center; gap: 5px; transition: opacity .3s; }
+#hud .keys span.used { opacity: .4; }
+#hud kbd {
+  font: inherit; font-size: 15px; color: #1b1430; background: #c9b6ff;
+  padding: 3px 7px 4px; box-shadow: 0 3px 0 #7e57e6; margin-right: 3px;
+}
+#hud .meter { pointer-events: auto; padding-block: 8px; }
+#hud .bar { width: 164px; height: 12px; background: #3a2a6b; display: block; }
+#hud .bar i { display: block; height: 100%; width: 100%; background: #f4c430; }
+#hud .num { min-width: 42px; text-align: right; }
+#hud button { all: unset; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+#hud button:hover { color: #f4c430; }
+#hud button:focus-visible { outline: 2px solid #f4c430; outline-offset: 3px; }
+#hud .meter.done .label { color: #ff9a3d; }
+
+#pad { position: fixed; z-index: 11; left: 14px; right: 14px; bottom: 74px; display: flex; gap: 10px; pointer-events: none; }
+#pad button {
+  all: unset; pointer-events: auto; touch-action: none;
+  width: 58px; height: 58px; text-align: center; line-height: 58px;
+  background: #1b1430; color: #c9b6ff; font-size: 20px;
+}
+#pad button:nth-child(2) { margin-right: auto; }
+#pad button:active { background: #5a32c4; }
+
+@media (max-width: 900px) {
+  #hud .keys span:nth-child(n+4) { display: none; }
+  #hud .bar { width: 90px; }
+}
+@media (max-width: 560px) {
+  #hud .label { display: none; }
+  #hud > div { gap: 14px; }
+  #hud .num { min-width: 36px; }
+}
+@media (pointer: coarse) {
+  #hud .keys, #hud kbd { display: none !important; }
+}
